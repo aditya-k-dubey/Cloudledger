@@ -1,3 +1,6 @@
+const costRoutes = require('./routes/costRoutes');
+const budgetRoutes = require('./routes/budgetRoutes');
+const summaryRoutes = require('./routes/summaryRoutes');
 const express = require('express');
 const cors = require('cors');
 const morgan = require('morgan');
@@ -16,7 +19,10 @@ app.get('/api/health', (req, res) => {
   res.status(dbUp ? 200 : 503).json({ status: dbUp ? 'ok' : 'degraded', database: dbUp });
 });
 
-// Step 4: app.use('/api/costs', ...) and friends go here
+
+app.use('/api/costs', costRoutes);
+app.use('/api/budgets', budgetRoutes);
+app.use('/api/summary', summaryRoutes);
 
 app.use(notFound);     // must come after all routes
 app.use(errorHandler); // must be last
